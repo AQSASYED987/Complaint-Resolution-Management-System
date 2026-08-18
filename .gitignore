@@ -1,0 +1,23 @@
+# ── Credentials (NEVER commit these) ─────────────────────────
+.env
+
+# ── Composer dependencies (restore with: composer install) ────
+vendor/
+
+# ── User-uploaded complaint attachments ───────────────────────
+uploads/*
+!uploads/.gitkeep
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── OS files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE files ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

@@ -1,0 +1,208 @@
+/* Odoo-like minimalist UI theme */
+:root {
+  --o-bg: #f4f5f7;
+  --o-surface: #ffffff;
+  --o-border: #e6e9ef;
+  --o-text: #2f3542;
+  --o-muted: #6b7280;
+  --o-primary: #714b67; /* Odoo purple */
+  --o-primary-600: #5f3f57;
+  --o-accent: #00a09d;
+  --o-warning: #f59e0b;
+  --o-success: #10b981;
+  --o-danger: #ef4444;
+  --o-info: #3b82f6;
+  --o-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--o-bg);
+  color: var(--o-text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  letter-spacing: 0.2px;
+}
+
+.o-app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 56px 1fr;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar content";
+  min-height: 100vh;
+}
+
+.o-sidebar {
+  grid-area: sidebar;
+  background: var(--o-surface);
+  border-right: 1px solid var(--o-border);
+  padding: 12px 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.o-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  font-weight: 700;
+}
+
+.o-menu {
+  list-style: none;
+  padding: 8px 0 0 0;
+  margin: 0;
+}
+
+.o-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--o-text);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .06s ease-in;
+}
+
+.o-menu a:hover, .o-menu a.active {
+  background: #f1eef5;
+  color: var(--o-primary);
+  transform: translateX(2px);
+}
+
+.o-topbar {
+  grid-area: topbar;
+  background: linear-gradient(180deg, #faf7fc 0%, var(--o-surface) 100%);
+  border-bottom: 1px solid var(--o-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.o-user {
+  color: var(--o-muted);
+  font-weight: 600;
+}
+
+.o-content {
+  grid-area: content;
+  padding: 20px;
+}
+
+.o-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cards */
+.o-card {
+  background: var(--o-surface);
+  border: 1px solid var(--o-border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.o-card h2, .o-card h3 {
+  margin-top: 0;
+}
+
+.o-card.elevated {
+  box-shadow: var(--o-shadow);
+}
+
+/* Tables */
+.o-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--o-surface);
+  border: 1px solid var(--o-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.o-table thead th {
+  background: #f9fafb;
+  font-weight: 600;
+  border-bottom: 1px solid var(--o-border);
+}
+
+.o-table th, .o-table td {
+  padding: 12px 14px;
+}
+
+.o-table tbody tr + tr td {
+  border-top: 1px solid var(--o-border);
+}
+
+.o-table tbody tr:hover td {
+  background: #fafafa;
+}
+
+/* Forms */
+label { font-weight: 600; color: var(--o-muted); }
+.o-input, .o-select, .o-textarea, input.form-control, select.form-control, textarea.form-control {
+  border: 1px solid var(--o-border) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+}
+
+.o-btn, .btn-primary {
+  background: var(--o-primary) !important;
+  border-color: var(--o-primary-600) !important;
+}
+
+.o-btn:hover, .btn-primary:hover {
+  background: var(--o-primary-600) !important;
+}
+
+.btn-secondary { background: #e5e7eb !important; color: #111827 !important; border: none !important; }
+.btn-warning { background: var(--o-warning) !important; border: none !important; }
+.btn-success { background: var(--o-success) !important; border: none !important; }
+.btn-info { background: var(--o-info) !important; border: none !important; }
+.btn-danger { background: var(--o-danger) !important; border: none !important; }
+
+button, .btn, input, select, textarea {
+  transition: box-shadow .15s ease, transform .03s ease-in;
+}
+button:active, .btn:active { transform: translateY(1px); }
+
+input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(113,75,103,.15) !important;
+}
+
+/* Helpers */
+.mt-2 { margin-top: .5rem; }
+.mt-3 { margin-top: .75rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-2 { margin-bottom: .5rem; }
+.mb-3 { margin-bottom: .75rem; }
+.mb-4 { margin-bottom: 1rem; }
+
+/* Badges / Chips for statuses */
+.o-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--o-border); background:#fafafa; color:var(--o-muted); }
+.o-badge .dot { width:8px; height:8px; border-radius:999px; display:inline-block; }
+.o-badge.success { color:#065f46; background:#ecfdf5; border-color:#a7f3d0; }
+.o-badge.success .dot { background: var(--o-success); }
+.o-badge.warning { color:#78350f; background:#fffbeb; border-color:#fcd34d; }
+.o-badge.warning .dot { background: var(--o-warning); }
+.o-badge.info { color:#1e3a8a; background:#eff6ff; border-color:#bfdbfe; }
+.o-badge.info .dot { background: var(--o-info); }
+.o-badge.danger { color:#7f1d1d; background:#fef2f2; border-color:#fecaca; }
+.o-badge.danger .dot { background: var(--o-danger); }
+
+/* Page title styling */
+.o-topbar strong { font-weight: 800; letter-spacing: .2px; }
+
+/* Login tweaks */
+.login-card .o-input { font-size: 15px; }
+.login-card .btn-primary { margin-top: 6px; }
+
